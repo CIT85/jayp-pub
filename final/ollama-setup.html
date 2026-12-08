@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="css/style.css">
+		<title>Setting Up a Local LLM with Ollama | Script Workshop</title>
+	</head>
+	<body class="text">
+		<header>
+			<nav class="accent primary-navigation" aria-label="Primary Navigation">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="workshop.html">Workshop</a></li>
+					<li><a href="ai-setup.html" class="active-page">AI Setup</a></li>
+					<li><a href="about.html">About</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main>
+
+			<div class="wrapper">
+				<h1 class="primary">Setting Up a Local LLM with Ollama</h1>
+
+				<div class="ollama-diagram-grid">
+					<div>
+						<p>
+							Running a <span class="highlight">local LLM</span> (large language model)
+							allows you to brainstorm ideas, develop outlines, and revise scripts
+							using your own computer. Ollama makes it easier to download and run
+							these models without relying on a cloud AI provider for each request.
+						</p>
+					</div>
+					<figure>
+						<img src="img/ollama-local-llm.jpg" width="601" height="601"
+							alt="An application or terminal exchanges prompts and responses with Ollama and a downloaded model on the same computer.">
+						<figcaption>How a locally hosted language model processes requests.</figcaption>
+					</figure>
+				</div>
+
+				<section class="primary swatch setup-card">
+					<h2>1. Check Your System Requirements</h2>
+					<p>
+						Ollama is available for Windows, macOS, and Linux. The resources
+						required depend on the model you choose and the amount of text
+						you want it to process at once.
+					</p>
+					<ul>
+						<li><strong>Memory:</strong> A computer with 8 GB of RAM may be able
+							to run a small model. For many everyday writing tasks, 16 GB
+							or more provides additional room to work.</li>
+						<li><strong>Storage:</strong> Allow several gigabytes of free disk
+							space for downloaded models. Larger models can require much more.</li>
+						<li><strong>Graphics:</strong> A supported GPU can significantly
+							improve performance, but a dedicated graphics card is not required
+							to run models on a CPU.</li>
+						<li><strong>Internet access:</strong> An internet connection is normally
+							needed for installation and model downloads. Downloaded local models
+							can run offline.</li>
+					</ul>
+					<p>
+						These are general guidelines rather than fixed requirements.
+						Start with a small model and see how well it performs on your system.
+					</p>
+				</section>
+
+				<section>
+					<h2 class="accent">2. Download and Install Ollama</h2>
+					<div class="ollama-diagram-grid">
+						<div>
+							<ol>
+								<li>Visit the <a href="https://ollama.com/download" target="_blank"
+									rel="noopener noreferrer">official Ollama download page</a>.</li>
+								<li>Choose your operating system and follow the installation instructions.</li>
+								<li>Open Ollama and a terminal window (PowerShell on Windows,
+									or Terminal on macOS and Linux).</li>
+								<li>Enter the following command to confirm that Ollama is installed:</li>
+							</ol>
+							<pre><code>ollama --version</code></pre>
+							<p>
+								If a version number is displayed, the command-line program is available.
+								If the command is not recognized, try reopening your terminal after installation.
+							</p>
+						</div>
+						<figure>
+							<img src="img/ollama-first-run.jpg" width="601" height="601"
+								alt="Install Ollama, download a model, then run and test it using ollama --version and ollama run gemma3:1b.">
+							<figcaption>Three steps to get started with Ollama.</figcaption>
+						</figure>
+					</div>
+				</section>
+
+				<section class="primary swatch setup-card">
+					<h2>3. Choose and Run a Model</h2>
+					<div class="ollama-diagram-grid">
+						<div>
+							<p>
+								Models are available in different sizes. A smaller model generally
+								runs faster and uses less memory, while a larger model may be better
+								at following complex instructions and refining longer scripts.
+							</p>
+							<p>
+								For example, Gemma 3 is available in several sizes. To try the
+								1-billion-parameter version, enter:
+							</p>
+							<pre><code>ollama run gemma3:1b</code></pre>
+							<p>
+								Ollama downloads the model if it is not already installed and opens
+								an interactive chat session. If your computer has sufficient memory,
+								you can also try the larger 4-billion-parameter version:
+							</p>
+							<pre><code>ollama run gemma3:4b</code></pre>
+							<p>
+								Test the model with a prompt related to educational scriptwriting:
+							</p>
+							<blockquote>
+								Create a short outline for a three-minute educational video explaining
+								why the Moon appears to change shape throughout the month.
+							</blockquote>
+							<p>
+								Review the response for clarity and factual accuracy. Type
+								<code>/bye</code> to exit the chat session.
+							</p>
+						</div>
+						<figure>
+							<img src="img/ollama-model-sizes.jpg" width="601" height="601"
+								alt="Comparison of models with 1, 4, and 12 billion parameters. Smaller models generally require less memory.">
+							<figcaption>Model sizes and relative memory requirements. Actual requirements also depend on quantization and context length.</figcaption>
+						</figure>
+					</div>
+				</section>
+
+				<section>
+					<h2 class="accent">4. Manage Your Models</h2>
+					<div class="ollama-diagram-grid">
+						<div>
+							<p>The following commands can be entered in your terminal:</p>
+							<ul>
+								<li><code>ollama list</code> lists downloaded models.</li>
+								<li><code>ollama ps</code> shows models currently loaded.</li>
+								<li><code>ollama pull gemma3:4b</code> downloads or updates a model.</li>
+								<li><code>ollama stop gemma3:4b</code> unloads a running model.</li>
+								<li><code>ollama rm gemma3:4b</code> removes that downloaded model.</li>
+							</ul>
+							<p>
+								Explore the <a href="https://ollama.com/library" target="_blank"
+								rel="noopener noreferrer">Ollama model library</a> for additional
+								models and their available sizes. Check each model's license if you
+								intend to use it for a commercial project.
+							</p>
+						</div>
+						<figure>
+							<img src="img/ollama-model-management.jpg" width="601" height="601"
+								alt="Ollama commands: list downloaded models, view loaded models with ps, download with pull, unload with stop, and remove with rm.">
+							<figcaption>Common model management commands. The pull, stop, and rm commands also require a model name.</figcaption>
+						</figure>
+					</div>
+				</section>
+
+				<section class="primary swatch setup-card">
+					<h2>5. Prepare for Script Workshop</h2>
+					<p>
+						Script Workshop is planned to communicate with Ollama through its
+						local application programming interface (API). By default, the
+						Ollama API is available at:
+					</p>
+					<pre><code>http://localhost:11434/api</code></pre>
+					<p>
+						You can verify that the service is responding by opening the following
+						address in your browser. It should return a list of installed models
+						in JSON format.
+					</p>
+					<pre><code>http://localhost:11434/api/tags</code></pre>
+					<p>
+						Once AI integration is implemented in Script Workshop, you will be
+						able to choose Ollama as your provider and select a downloaded model.
+						The default local service does not require an API key. Until then,
+						you can experiment with Ollama directly through its own interface.
+					</p>
+					<p>
+						Keep the Ollama service restricted to your own computer unless you
+						have deliberately configured appropriate network access and security.
+					</p>
+				</section>
+
+				<section>
+					<h2 class="accent">6. Common Troubleshooting Tips</h2>
+					<h3>Ollama is not responding.</h3>
+					<p>
+						Check that the Ollama application or service is running. If it is not
+						already running, you can start the server from a terminal with
+						<code>ollama serve</code>. Leave that terminal open while using the service.
+					</p>
+					<h3>The model is slow or fails to load.</h3>
+					<p>
+						Try a smaller model, close unnecessary applications to free memory,
+						and check that you have enough disk space. If using a supported GPU,
+						make sure its drivers are installed and up to date.
+					</p>
+					<h3>The model gives inaccurate answers.</h3>
+					<p>
+						Give it more specific instructions or provide relevant research notes.
+						Even when running locally, an AI model can generate incorrect information.
+						Always verify important claims before including them in an educational script.
+					</p>
+					<p>
+						For additional help, consult the
+						<a href="https://docs.ollama.com/" target="_blank"
+						rel="noopener noreferrer">official Ollama documentation</a>.
+					</p>
+				</section>
+
+				<div class="cta-box">
+					<a href="ai-setup.html" class="cta-button">&larr; Back to AI Setup</a>
+				</div>
+			</div>
+
+		</main>
+
+		<footer class="site-footer">
+			<p>Copyright &copy; 2026 Jay C. Parangalan</p>
+			<a href="palette.html">View Design Palette</a>
+		</footer>
+	</body>
+</html>

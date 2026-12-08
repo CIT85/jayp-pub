@@ -1,0 +1,335 @@
+/*---- Passed W3 CSS validation 2026.11.12 */
+/*---- Passed W3 CSS validation 2026.11.16 */
+/*---- Passed W3 CSS validation 2026.11.19 */
+
+/*---- Logical vertical margins already implemented
+       using margin-block and margin-block-end.
+	   
+	   Span highlighting already implemented in index.html. */
+	   
+/*---- Universal box-sizing reset */
+* {
+	box-sizing: border-box;
+}
+
+img, figure {
+	max-inline-size: 100%;
+}
+
+header {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+}
+
+body {
+	font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+	font-size: 1.125rem;
+	line-height: 1.6;
+	padding: 20px;
+	background-color: #141D2B; /* near black */
+	color: #E8EDF2; /* light gray */
+}
+
+.wrapper {
+	max-inline-size: 960px;
+	margin-inline: auto;
+}
+
+.two-column-layout {
+	display: grid;
+	gap: 60px;
+	@media (width > 840px) {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+h1 {
+	text-align: center;
+	font-size: 2.5rem;
+	@media (width > 840px) {
+		font-size: 4rem;
+	}
+}
+
+h2 {
+	font-size: 1.75rem;
+	@media (width > 840px) {
+		font-size: 2.5rem;
+	}
+}
+
+h1, h2 {
+	line-height: 1.1;
+}
+
+section {
+	margin-block: 50px;
+}
+
+nav {
+	text-align: center;
+}
+
+.primary-navigation ul {
+	justify-content: center;
+	display: flex;
+	gap: 2rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.primary-navigation li::marker {
+	content: "";
+}
+
+.primary-navigation a {
+	font-weight: bold;
+	text-decoration: none;
+}
+
+/* Indicate the current page in the navigation menu */
+.primary-navigation a.active-page {
+	color: #DCA66B;
+	text-decoration: underline;
+	text-decoration-thickness: 3px;
+	text-underline-offset: 6px;
+}
+
+.primary-navigation a:hover,
+.primary-navigation a:focus-visible {
+	color: #141D2B;
+	background-color: #DCA66B;
+}
+
+/*---- Link styles (visible in dark mode) */
+a {
+	color: #4EB8D4;
+}
+
+a:visited {
+	color: #B8A1E3;
+}
+
+a:hover,
+a:focus {
+	color: #141D2B;
+	background-color: #DCA66B;
+	text-decoration-thickness: 2px;
+}
+
+a:active {
+	color: #141D2B;
+	background-color: #F0C08A;
+}
+
+/*---- Shared Style: All boxes get these rules */
+.swatch {
+	width: 100%;
+	margin-block-end: 20px;
+	padding: 20px;
+	border: 2px dashed black;
+	border-radius: 15px;
+	box-sizing: border-box;
+	color: white; /* Default text color inside boxes */
+}
+
+/*---- Card component for semantic content sections */
+section.swatch {
+	background-color: #247c98;
+	border: 2px solid #dca66b;
+	padding: 2rem;
+}
+
+/*---- Unique Styles */
+/* Primary Color */
+.primary {
+	background-color: #247C98;	/* deep teal blue */
+}
+
+/* Accent Color */
+.accent {
+	background-color: #141D2B;	/* midnight slate */
+	color: #DCA66B;	/* soft copper amber */
+}
+
+/* Hero section */
+.hero-section {
+	background-image:
+		linear-gradient(
+			rgba(0,0,0,0.3),
+			rgba(0,0,0,0.7)
+		),
+		url("../img/hero-writing-desk.webp");
+	background-size: cover;
+	background-position: center top;
+	min-height: 30vh;
+	padding: 2rem;
+}
+
+.guide-hero-section {
+	background-image:
+		linear-gradient(
+			rgba(0,0,0,0.6),
+			rgba(0,0,0,0.9)
+		),
+		url("../img/scripting-guide-hero.jpg");
+	background-size: cover;
+	background-position: center bottom;
+	min-height: 30vh;
+	padding: 2rem;
+}
+
+.hero-section p,
+.guide-hero-section p {
+	color: white;
+	font-size: 2rem;
+	font-weight: bold;
+	text-align: center;
+}
+
+.hero-text {
+	text-align: center;
+}
+
+/* AI setup card component */
+section.setup-card {
+	background-image:
+		linear-gradient(
+			rgba(0,0,0,0.4),
+			rgba(0,0,0,0.7)
+		),
+		url("../img/setup-texture.jpg");
+	background-repeat: repeat;
+}
+
+section.setup-card h2 {
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+section.setup-card h3 {
+    text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Highlight for key terminology */
+.highlight {
+	background-color: #dca66b;
+	color: #172b3a;
+	font-weight: bold;
+	padding-inline: 0.25rem;	/* give the highlight some space */
+	border-radius: 0.2rem;
+}
+
+/* Text/Light Color */
+.text {
+	background-color: #141D2B; /* midnight slate */
+	/* Text color explicitly asked to be moved to body selector */
+}
+
+/* Footer */
+.site-footer {
+	text-align: center;
+	padding: 20px;
+	background-color: #1D2B3B;
+}
+
+/* CTA box */
+.cta-box {
+	max-width: 650px;
+	margin-block: 60px;
+	margin-inline: auto;
+	padding: 30px;
+	border: 2px dashed;
+	border-color: #DCA66B;
+	border-radius: 15px;
+	text-align: center;
+}
+
+/* CTA button */
+.cta-button {
+	background-color: #1D2B3B;
+	padding: 10px 20px;
+	text-decoration: none;
+}
+
+.cta-button:hover,
+.cta-button:focus {
+	color: #141D2B;
+	background-color: #DCA66B;
+}
+
+/* Custom list makers */
+li::marker {
+	content: "✎  ";
+	color: #DCA66B;
+}
+
+/* Preserve numbering for ordered lists */
+ol li::marker {
+	content: normal;
+}
+
+/* Ollama guide: responsive two-column diagram grid */
+.ollama-diagram-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 2rem;
+	align-items: center;
+
+	@media (width > 840px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.ollama-diagram-grid pre {
+	overflow-x: auto;
+}
+
+.ollama-diagram-grid figure {
+	margin: 0;
+	text-align: center;
+}
+
+.ollama-diagram-grid img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 2px solid #DCA66B;
+	border-radius: 15px;
+}
+
+.ollama-diagram-grid figcaption {
+	margin-block-start: 0.5rem;
+}
+
+/* Scripting guide: responsive text and illustration layout */
+.guide-pair {
+	align-items: start;
+	margin-block: 50px;
+}
+
+.guide-pair section {
+	margin-block: 0;
+}
+
+.guide-figure {
+	margin: 0;
+	padding: 20px;
+	background-color: #1D2B3B;
+	border: 2px solid #DCA66B;
+	border-radius: 15px;
+}
+
+.guide-figure img {
+	display: block;
+	inline-size: 100%;
+	border-radius: 12px;
+}
+
+.guide-figure figcaption {
+	margin-block-start: 15px;
+	color: #E8EDF2;
+	font-size: 1rem;
+	text-align: center;
+}

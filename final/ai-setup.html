@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="css/style.css">
+		<title>Script Workshop</title>
+	</head>
+	<body class="text">
+		<header>
+			<nav class="accent primary-navigation" aria-label="Primary Navigation">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="workshop.html">Workshop</a></li>
+					<li><a href="ai-setup.html" class="active-page">AI Setup</a></li>
+					<li><a href="about.html">About</a></li>
+				</ul>
+			</nav>
+		</header>
+		<main>
+
+			<div class="wrapper">
+				<section class="primary swatch setup-card">
+					<h2>Setting Up Ollama</h2>
+
+					<p>
+						<span class="highlight">Ollama</span> allows you to run AI language models locally on your own
+						computer. This provides greater control over your data and
+						eliminates the need for a paid cloud API, although performance
+						depends on your computer's hardware.
+					</p>
+
+					<h3>Getting Started</h3>
+					<ol>
+						<li>
+							Visit the
+							<a href="https://ollama.com/" target="_blank"
+							   rel="noopener noreferrer">official Ollama website</a>
+							and download the version for your operating system.
+						</li>
+						<li>
+							Install Ollama and follow the instructions to download
+							a supported language model.
+						</li>
+						<li>
+							Run the model locally and ensure the Ollama service
+							is available.
+						</li>
+						<li>
+							Configure Script Workshop to use Ollama and select
+							your installed model.
+						</li>
+					</ol>
+
+					<p>
+						Ollama does not require an API key for its default local
+						configuration. Visit the
+						<a href="https://docs.ollama.com/" target="_blank"
+						   rel="noopener noreferrer">Ollama documentation</a>
+						for additional installation and configuration instructions.
+					</p>
+
+					<p>
+						For a more detailed walkthrough, including hardware requirements,
+						model selection, and troubleshooting, see our illustrated setup guide.
+					</p>
+					<p>
+						<a href="ollama-setup.html" class="cta-button">Ollama Setup Guide &rarr;</a>
+					</p>
+
+				</section>
+
+				<section class="primary swatch setup-card">
+					<h2>Setting Up OpenRouter</h2>
+
+					<p>
+						<span class="highlight">OpenRouter</span> provides access to a wide variety of AI language
+						models through a unified cloud API. Unlike Ollama, OpenRouter
+						processes requests through remote services and generally
+						requires an internet connection and an API key.
+					</p>
+
+					<h3>Getting Started</h3>
+					<ol>
+						<li>
+							Visit the
+							<a href="https://openrouter.ai/" target="_blank"
+							   rel="noopener noreferrer">OpenRouter website</a>
+							and create an account.
+						</li>
+						<li>
+							Open the
+							<a href="https://openrouter.ai/settings/keys"
+							   target="_blank" rel="noopener noreferrer">
+							   API Keys page</a>
+							and generate a new API key.
+						</li>
+						<li>
+							Browse the
+							<a href="https://openrouter.ai/models" target="_blank"
+							   rel="noopener noreferrer">available AI models</a>
+							and select one that meets your needs and budget.
+						</li>
+						<li>
+							Enter your API key and selected model into the
+							appropriate Script Workshop configuration settings.
+						</li>
+					</ol>
+
+					<p>
+						Some OpenRouter models are available for free, while others
+						charge based on usage. Review each model's pricing before
+						making requests, and keep your API key private.
+					</p>
+				</section>
+
+				<section class="accent">
+					<h2>Frequently Asked Questions</h2>
+
+					<h3>Which AI provider should I choose?</h3>
+					<p>
+						Ollama is a good choice for users who prefer local processing
+						and have sufficient computer resources. OpenRouter is useful
+						for users who want access to cloud-hosted models without
+						running them on their own hardware.
+					</p>
+
+					<h3>Do I need an API key?</h3>
+					<p>
+						OpenRouter requires an API key to authenticate requests.
+						Ollama's default local setup does not require one.
+						(Future support for other AI platforms and models,
+						e.g. <span class="highlight">ChatGPT</span>, may require
+						an API key.)
+					</p>
+
+					<h3>Are AI models free to use?</h3>
+					<p>
+						Ollama supports running downloadable models locally without
+						per-request API charges. OpenRouter offers both free and
+						paid models, with availability and pricing varying by model.
+						(Future support is planned for other AI platforms and models,
+						including ChatGPT and <span class="highlight">Claude</span>,
+						which may require paid API use.)
+					</p>
+
+					<h3>Can I change AI models later?</h3>
+					<p>
+						Script Workshop is designed to support multiple AI models.
+						Users will be able to select different models as their
+						creative needs and preferences change.
+					</p>
+
+					<h3>Is my API key safe?</h3>
+					<p>
+						Treat API keys like passwords. Never publish them in website
+						source code, share them publicly, or commit them to a public
+						repository. Follow your provider's recommendations for
+						secure credential storage.
+					</p>
+				</section>
+			</div>
+
+		</main>
+		<footer class="site-footer">
+			<p>Copyright &copy; 2026 Jay C. Parangalan</p>
+		</footer>
+	</body>
+</html>
