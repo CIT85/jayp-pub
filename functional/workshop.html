@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="css/style.css">
+		<link rel="stylesheet" href="css/workshop.css">
+		<script src="js/storage.js" defer></script>
+		<script src="js/rich-text.js" defer></script>
+		<script src="js/editor.js" defer></script>
+		<script src="js/ai-sample.js" defer></script>
+		<script src="js/assistant.js" defer></script>
+		<script src="js/divider.js" defer></script>
+		<title>Workshop | Script Workshop</title>
+	</head>
+	<body class="text">
+		<header class="primary-header">
+			<nav class="accent primary-navigation" aria-label="Primary Navigation">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="workshop.html" class="active-page">Workshop</a></li>
+					<li><a href="ai-setup.html">AI Setup</a></li>
+					<li><a href="about.html">About</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main>
+
+			<div class="wrapper">
+				<noscript>
+					<p>The script editor and AI assistant need JavaScript. Please enable it and reload the page.</p>
+				</noscript>
+
+				<div class="workspace" id="workspace">
+
+					<!-- Top: script editor -->
+					<section class="workspace-panel" id="editor-panel" aria-labelledby="editor-heading">
+						<div class="panel-header">
+							<h1 class="panel-title" id="editor-heading">Script Workshop</h1>
+						</div>
+
+						<div class="panel-frame editor-frame">
+							<div class="editor-toolbar" role="toolbar" aria-label="Script tools">
+								<button type="button" data-command="undo" title="Undo (Ctrl+Z)" aria-label="Undo">
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+								</button>
+								<button type="button" data-command="redo" title="Redo (Ctrl+Y)" aria-label="Redo">
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg>
+								</button>
+								<button type="button" data-command="heading" title="Heading" aria-label="Heading" aria-pressed="false">H</button>
+								<button type="button" data-command="bold" title="Bold (Ctrl+B)" aria-label="Bold" aria-pressed="false">B</button>
+								<button type="button" data-command="italic" title="Italic (Ctrl+I)" aria-label="Italic" aria-pressed="false"><em>I</em></button>
+								<button type="button" data-command="insertUnorderedList" title="Bulleted list" aria-label="Bulleted list" aria-pressed="false">
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+								</button>
+
+								<span class="toolbar-spacer"></span>
+
+								<button type="button" id="save-button" title="Save (Ctrl+S)" aria-label="Save script">
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 21v-8h10v8M7 3v5h8"/></svg>
+								</button>
+								<button type="button" id="download-button" title="Download as a text file" aria-label="Download script as a text file">
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+								</button>
+							</div>
+
+							<div class="editor-content" id="script-editor" contenteditable="false"
+								role="textbox" aria-multiline="true" aria-label="Script"
+								spellcheck="true" data-placeholder="Start writing your script..."></div>
+
+							<div class="editor-status">
+								<span id="save-status" role="status">Loading...</span>
+								<span>Word count: <span id="word-count">0</span></span>
+							</div>
+						</div>
+					</section>
+
+					<!-- Drag, or focus and use the arrow keys, to resize the two panels -->
+					<div class="workspace-divider" id="workspace-divider" role="separator" tabindex="0"
+						aria-orientation="horizontal" aria-label="Resize script editor and AI assistant"
+						aria-controls="editor-panel" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50"></div>
+
+					<!-- Bottom: AI chat -->
+					<section class="workspace-panel" aria-labelledby="assistant-heading">
+						<div class="panel-header">
+							<h2 class="panel-title" id="assistant-heading">
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 4 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/></svg>
+								AI Writing Assistant
+							</h2>
+							<select class="model-select" id="model-select" aria-label="AI model" disabled>
+								<option>Connecting...</option>
+							</select>
+						</div>
+
+						<div class="panel-frame">
+							<div class="chat-log" id="chat-log" role="log" aria-label="Conversation" tabindex="0">
+								<p class="chat-notice" id="chat-notice" hidden></p>
+							</div>
+
+							<form class="prompt-form" id="prompt-form">
+								<textarea id="prompt-input" rows="1" aria-label="Message to the AI assistant"
+									placeholder="Ask for suggestions, revisions, or ideas..."></textarea>
+								<button type="submit" class="send-button" id="send-button" title="Send" aria-label="Send" disabled>
+									<svg class="icon-send" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-4-8-8-4zM21 3 10 13"/></svg>
+									<svg class="icon-stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7z"/></svg>
+								</button>
+							</form>
+						</div>
+					</section>
+				</div>
+
+				<section class="primary swatch">
+					<h2>Need Scripting Help?</h2>
+					<p>
+						Whether you are writing your first educational video or refining
+						an existing script, our scripting guide offers practical advice
+						for creating effective educational content.
+					</p>
+					<p>
+						<a href="scripting-guide.html" class="cta-button">Educational Video Scripting Guide &rarr;</a>
+					</p>
+				</section>
+			</div>
+
+		</main>
+
+		<footer class="site-footer">
+			<p>Copyright &copy; 2026 Jay C. Parangalan</p>
+			<a href="palette.html">View Design Palette</a>
+		</footer>
+	</body>
+</html>

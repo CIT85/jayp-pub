@@ -1,0 +1,326 @@
+/*---- Workshop page only: script editor and AI assistant.
+       Shared site styles are in style.css. */
+
+/*---- Workspace: editor, divider, and assistant stacked in one column.
+       divider.js changes the two custom properties to resize the panels. */
+.workspace {
+	--editor-size: 50fr;
+	--assistant-size: 50fr;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(0, var(--editor-size)) auto minmax(0, var(--assistant-size));
+	height: clamp(680px, calc(100vh - 110px), 1000px);
+	margin-block-start: 20px;
+	padding: 20px;
+	background-color: #1D2B3B;
+	border-radius: 15px;
+	font-size: 1rem;
+	color-scheme: dark; /* dark scrollbars */
+}
+
+.workspace svg {
+	inline-size: 1.15rem;
+	block-size: 1.15rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.workspace button,
+.workspace select,
+.workspace textarea {
+	font: inherit;
+	color: inherit;
+}
+
+.workspace button {
+	cursor: pointer;
+}
+
+.workspace button:disabled,
+.workspace select:disabled {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+.workspace :focus-visible {
+	outline: 2px solid #DCA66B;
+	outline-offset: -2px;
+}
+
+/*---- Panels */
+.workspace-panel {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	margin-block: 0;
+}
+
+.panel-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-block-end: 10px;
+}
+
+.panel-title {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	color: #4EB8D4;
+	font-size: 1.25rem;
+	text-align: start;
+}
+
+.panel-frame {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+	overflow: hidden;
+	background-color: #141D2B;
+	border: 1px solid #4A5F75;
+	border-radius: 8px;
+}
+
+/*---- Script editor */
+.editor-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 4px;
+	background-color: #273749;
+}
+
+.editor-toolbar button {
+	display: grid;
+	place-items: center;
+	inline-size: 34px;
+	block-size: 34px;
+	padding: 0;
+	background-color: transparent;
+	border: 0;
+	border-radius: 5px;
+	font-weight: bold;
+}
+
+.editor-toolbar button:hover {
+	background-color: #3A4E63;
+}
+
+.editor-toolbar button[aria-pressed="true"] {
+	color: #141D2B;
+	background-color: #4EB8D4;
+}
+
+.toolbar-spacer {
+	flex: 1;
+}
+
+.editor-content {
+	flex: 1;
+	min-height: 0;
+	padding: 16px;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+	caret-color: #4EB8D4;
+}
+
+/* Placeholder shown while the script is empty (see editor.js) */
+.editor-content.is-empty::before {
+	content: attr(data-placeholder);
+	float: inline-start;
+	block-size: 0;
+	color: #9FB1C3;
+	pointer-events: none;
+}
+
+.editor-status {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0 1rem;
+	padding: 4px 10px;
+	background-color: #273749;
+	color: #C3D0DC;
+	font-size: 0.9rem;
+}
+
+.editor-content:focus-visible {
+	outline: 1px solid #4EB8D4;
+}
+
+/* Text in the script and in AI responses */
+.editor-content > *,
+.editor-content ul,
+.editor-content ol,
+.message-body > * {
+	margin-block: 0 0.75rem;
+}
+
+.editor-content h3,
+.message-body h3 {
+	font-size: 1.15rem;
+}
+
+.editor-content li::marker,
+.message-body li::marker {
+	content: normal;
+}
+
+/*---- Draggable divider */
+.workspace-divider {
+	display: grid;
+	place-items: center;
+	block-size: 24px;
+	background: linear-gradient(#4A5F75, #4A5F75) center / 100% 3px no-repeat;
+	cursor: row-resize;
+	touch-action: none;
+}
+
+.workspace-divider::before {
+	content: "";
+	inline-size: 40px;
+	block-size: 5px;
+	background-color: #C3D0DC;
+	border-radius: 3px;
+}
+
+.workspace-divider:hover::before {
+	background-color: #4EB8D4;
+}
+
+/*---- AI assistant */
+.model-select {
+	min-inline-size: 0;
+	max-inline-size: 50%;
+	padding: 4px 6px;
+	background-color: #1D2B3B;
+	border: 1px solid transparent;
+	border-radius: 5px;
+}
+
+.model-select:enabled:hover {
+	border-color: #4A5F75;
+}
+
+.chat-log {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 14px;
+	min-height: 0;
+	padding: 16px;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+}
+
+.chat-notice {
+	margin: 0;
+	color: #C3D0DC;
+}
+
+.user-message {
+	align-self: flex-end;
+	max-inline-size: 80%;
+	margin: 0;
+	padding: 8px 14px;
+	background-color: #2B4A60;
+	border-radius: 14px;
+	white-space: pre-wrap;
+}
+
+.message-author {
+	margin: 0;
+	color: #4EB8D4;
+	font-weight: normal;
+}
+
+.message-body > :last-child {
+	margin-block-end: 0;
+}
+
+.message-error {
+	margin: 0;
+	color: #F0C08A;
+}
+
+.message-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-block-start: 8px;
+	user-select: none;
+}
+
+.message-actions button {
+	padding: 2px 10px;
+	background-color: transparent;
+	border: 1px solid #4A5F75;
+	border-radius: 5px;
+	color: #C3D0DC;
+	font-size: 0.9rem;
+}
+
+.message-actions button:hover {
+	color: #141D2B;
+	background-color: #DCA66B;
+}
+
+.prompt-form {
+	display: flex;
+	align-items: flex-end;
+	gap: 8px;
+	margin-inline: 12px;
+	padding-block: 12px;
+	border-block-start: 1px solid #4A5F75;
+}
+
+.prompt-form textarea {
+	flex: 1;
+	min-inline-size: 0;
+	max-block-size: 120px;
+	padding: 8px;
+	background-color: #141D2B;
+	border: 1px solid #4A5F75;
+	border-radius: 8px;
+	line-height: 1.5;
+	resize: none;
+}
+
+.prompt-form textarea::placeholder {
+	color: #9FB1C3;
+	opacity: 1;
+}
+
+.workspace .send-button {
+	display: grid;
+	place-items: center;
+	inline-size: 42px;
+	block-size: 42px;
+	padding: 0;
+	background-color: #4EB8D4;
+	border: 0;
+	border-radius: 8px;
+	color: #141D2B;
+}
+
+/* The send button becomes a stop button while a response is arriving */
+.icon-stop,
+.is-busy .icon-send {
+	display: none;
+}
+
+.is-busy .icon-stop {
+	display: block;
+}
+
+@media (width <= 600px) {
+	.workspace {
+		padding: 10px;
+	}
+}
