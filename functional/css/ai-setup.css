@@ -1,0 +1,66 @@
+/*---- AI Setup page only: the Ollama connection form.
+       Shared site styles are in style.css. */
+
+.connection-form {
+	margin-block-start: 2rem;
+	padding: 20px;
+	background-color: #141D2B;
+	border: 1px solid #4A5F75;
+	border-radius: 8px;
+}
+
+.connection-form h3 {
+	margin-block-start: 0;
+}
+
+.connection-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-block-start: 0.25rem;
+}
+
+.connection-fields input,
+.connection-fields button {
+	padding: 8px 12px;
+	border: 1px solid #4A5F75;
+	border-radius: 8px;
+	font: inherit;
+}
+
+.connection-fields input {
+	flex: 1 1 16rem;
+	min-inline-size: 0;
+	background-color: #1D2B3B;
+	color: inherit;
+}
+
+.connection-fields button {
+	background-color: #4EB8D4;
+	color: #141D2B;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.connection-fields button:hover {
+	background-color: #DCA66B;
+}
+
+.connection-fields button:disabled {
+	cursor: wait;
+	opacity: 0.6;
+}
+
+.connection-form :focus-visible {
+	outline: 2px solid #DCA66B;
+	outline-offset: 2px;
+}
+
+.connection-form [role="status"] {
+	margin-block-end: 0;
+	overflow-wrap: anywhere;
+}
+
+.connection-form [role="status"]:empty {
+	display: none;
+}

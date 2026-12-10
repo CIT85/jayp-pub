@@ -1,20 +1,11 @@
-/* A stand-in for a real AI, so the chat can be tested before one is connected.
+/* Sample replies, so the chat can be tried without a real AI model. */
 
-   To connect a real AI, write another file that defines AiProvider with the same
-   three parts, and load it in workshop.html instead of this one:
-     notice         text shown in the empty chat
-     listModels()   returns the names for the model menu
-     streamReply()  yields the reply, one piece of text at a time */
-
-const AiProvider = (() => {
+const SampleProvider = (() => {
 	const WORD_DELAY = 35; // milliseconds between words
 
-	const notice = 'No AI is connected yet. The chat will answer with sample text so you can try it out.';
+	const menuLabel = 'Sample replies (no AI)';
+	const notice = 'The chat will answer with sample text so you can try it out without an AI.';
 	let replyCount = 0;
-
-	async function listModels() {
-		return ['Sample replies (no AI)'];
-	}
 
 	async function* streamReply({ messages, signal }) {
 		const prompt = messages.at(-1).content;
@@ -43,5 +34,5 @@ const AiProvider = (() => {
 		return `## Sample heading\n\nThis is a longer **sample reply** for testing how the chat scrolls.\n\n${steps.join('\n')}`;
 	}
 
-	return { notice, listModels, streamReply };
+	return { menuLabel, notice, streamReply };
 })();

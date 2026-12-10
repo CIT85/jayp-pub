@@ -4,6 +4,10 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<link rel="stylesheet" href="css/style.css">
+		<link rel="stylesheet" href="css/ai-setup.css">
+		<script src="js/settings.js" defer></script>
+		<script src="js/ai-ollama.js" defer></script>
+		<script src="js/ai-setup.js" defer></script>
 		<title>AI Setup | Script Workshop</title>
 	</head>
 	<body class="text">
@@ -47,8 +51,8 @@
 							is available.
 						</li>
 						<li>
-							Configure Script Workshop to use Ollama and select
-							your installed model.
+							Connect Script Workshop to Ollama below, then select
+							your installed model in the Workshop.
 						</li>
 					</ol>
 
@@ -67,6 +71,22 @@
 					<p>
 						<a href="ollama-setup.html" class="cta-button">Ollama Setup Guide &rarr;</a>
 					</p>
+
+					<form class="connection-form" id="ollama-form">
+						<h3>Connect to Ollama</h3>
+						<label for="ollama-endpoint">Ollama address</label>
+						<div class="connection-fields">
+							<input type="text" id="ollama-endpoint" inputmode="url" autocomplete="off"
+								spellcheck="false" placeholder="http://localhost:11434"
+								aria-describedby="ollama-hint">
+							<button type="submit">Connect</button>
+						</div>
+						<p id="ollama-hint">
+							If Ollama runs on this computer, you can leave this as it is.
+							Your prompts and script are sent to this address.
+						</p>
+						<p id="ollama-status" role="status"></p>
+					</form>
 
 				</section>
 

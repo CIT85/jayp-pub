@@ -161,7 +161,7 @@
 				<section class="primary swatch setup-card">
 					<h2>5. Prepare for Script Workshop</h2>
 					<p>
-						Script Workshop is planned to communicate with Ollama through its
+						Script Workshop communicates with Ollama through its
 						local application programming interface (API). By default, the
 						Ollama API is available at:
 					</p>
@@ -173,10 +173,25 @@
 					</p>
 					<pre><code>http://localhost:11434/api/tags</code></pre>
 					<p>
-						Once AI integration is implemented in Script Workshop, you will be
-						able to choose Ollama as your provider and select a downloaded model.
-						The default local service does not require an API key. Until then,
-						you can experiment with Ollama directly through its own interface.
+						To connect, open <a href="ai-setup.html#ollama-form">AI Setup</a> and
+						choose Connect. You can then select a downloaded model in the
+						<a href="workshop.html">Workshop</a>. The default local service does
+						not require an API key.
+					</p>
+					<h3>If You Use Script Workshop Online</h3>
+					<p>
+						Ollama only accepts requests from websites you have approved. If you
+						opened Script Workshop from a web address rather than your own computer,
+						add that address to Ollama's <code>OLLAMA_ORIGINS</code> setting. Use only
+						the first part of the address, as shown here.
+					</p>
+					<p>On Windows, enter this in PowerShell:</p>
+					<pre><code>setx OLLAMA_ORIGINS "https://example.github.io"</code></pre>
+					<p>On macOS, enter this in Terminal:</p>
+					<pre><code>launchctl setenv OLLAMA_ORIGINS "https://example.github.io"</code></pre>
+					<p>
+						Then quit Ollama completely and start it again. Every site at that
+						address will be able to use your Ollama, so only add one you trust.
 					</p>
 					<p>
 						Keep the Ollama service restricted to your own computer unless you

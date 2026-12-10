@@ -4,39 +4,60 @@
 	const panel = document.getElementById('prompt-form').parentElement;
 	const chatLog = document.getElementById('chat-log');
 	const notice = document.getElementById('chat-notice');
+	const setupLink = document.getElementById('setup-link');
 	const modelSelect = document.getElementById('model-select');
 	const promptForm = document.getElementById('prompt-form');
 	const promptInput = document.getElementById('prompt-input');
 	const sendButton = document.getElementById('send-button');
 
+	const MODEL_SETTING = 'ai-model';
+	const SAMPLE_MODEL = ''; // the menu value for sample replies
+
 	const conversation = []; // messages so far, each with a role and content
 	const replies = []; // the AI responses on the page, with their buttons
+	let connectionError = 'Not connected yet.'; // empty once the AI is connected
 	let activeRequest = null; // the AbortController while a response is arriving
 
-	/*---- Connecting to the AI. AiProvider comes from the ai-*.js file that
-	       workshop.html loads. */
+	/*---- Choosing a model. AiProvider comes from the ai-*.js file that
+	       workshop.html loads. Sample replies are always in the menu too. */
 
 	async function loadModels() {
+		let models = [];
 		try {
-			const models = await AiProvider.listModels();
-			modelSelect.replaceChildren(...models.map((name) => new Option(name, name)));
-			setReady(true);
-			showNotice(AiProvider.notice);
+			models = await AiProvider.listModels();
+			connectionError = '';
 		} catch (error) {
-			modelSelect.replaceChildren(new Option('Not connected', ''));
-			setReady(false);
-			showNotice(error.message);
+			connectionError = error.message;
 		}
+
+		modelSelect.replaceChildren(
+			...models.map((name) => new Option(name, name)),
+			new Option(SampleProvider.menuLabel, SAMPLE_MODEL)
+		);
+		// Use the saved choice if it is still available, or else the first model.
+		const savedModel = Settings.get(MODEL_SETTING);
+		if (savedModel === SAMPLE_MODEL || models.includes(savedModel)) {
+			modelSelect.value = savedModel;
+		}
+		modelSelect.disabled = false;
+		sendButton.disabled = false;
+		updateNotice();
 	}
 
-	function setReady(isReady) {
-		modelSelect.disabled = !isReady;
-		sendButton.disabled = !isReady;
+	function isUsingSamples() {
+		return modelSelect.value === SAMPLE_MODEL;
 	}
 
-	function showNotice(text) {
-		notice.textContent = text;
-		notice.hidden = !text;
+	/* Shows a short message while the chat is empty. */
+	function updateNotice() {
+		const isEmpty = !chatLog.querySelector('.user-message');
+		notice.hidden = !isEmpty;
+		setupLink.hidden = !isEmpty || !connectionError;
+		if (connectionError) {
+			notice.textContent = `${connectionError} For now, the chat will answer with sample text.`;
+		} else {
+			notice.textContent = isUsingSamples() ? SampleProvider.notice : AiProvider.notice;
+		}
 	}
 
 	function buildInstructions() {
@@ -174,17 +195,19 @@
 	async function sendPrompt(prompt) {
 		let reply;
 		let replyText = '';
-		showNotice('');
+		const isSample = isUsingSamples();
+		const provider = isSample ? SampleProvider : AiProvider;
 		updateChat(() => {
 			addUserMessage(prompt);
 			reply = addReply();
+			updateNotice();
 		}, true);
 		conversation.push({ role: 'user', content: prompt });
 		setBusy(new AbortController());
 
 		let errorText = '';
 		try {
-			const response = AiProvider.streamReply({
+			const response = provider.streamReply({
 				model: modelSelect.value,
 				messages: [{ role: 'system', content: buildInstructions() }, ...conversation],
 				signal: activeRequest.signal
@@ -209,7 +232,11 @@
 
 		updateChat(() => {
 			if (replyText.trim()) {
-				conversation.push({ role: 'assistant', content: replyText });
+				if (isSample) {
+					conversation.pop(); // keep sample text out of real AI conversations
+				} else {
+					conversation.push({ role: 'assistant', content: replyText });
+				}
 				addReplyActions(reply);
 			} else {
 				// Nothing came back, so forget the prompt and let the user try it again.
@@ -269,9 +296,14 @@
 	promptInput.addEventListener('input', fitPromptInput);
 	document.addEventListener('selectionchange', updateReplyActions);
 
+	modelSelect.addEventListener('change', () => {
+		Settings.set(MODEL_SETTING, modelSelect.value);
+		updateNotice();
+	});
+
 	// Check again when the user returns, in case the AI has become available.
 	window.addEventListener('focus', () => {
-		if (sendButton.disabled) {
+		if (connectionError && !activeRequest) {
 			loadModels();
 		}
 	});
