@@ -16,7 +16,12 @@ img, figure {
 	max-inline-size: 100%;
 }
 
-header {
+figcaption {
+	font-size: 1rem;
+	font-style: italic;
+}
+
+.primary-header {
 	display: flex;
 	justify-content: center;
 	gap: 20px;
@@ -72,6 +77,8 @@ nav {
 }
 
 .primary-navigation ul {
+		/* prevent overflow on very narrow displays */
+	flex-wrap: wrap;
 	justify-content: center;
 	display: flex;
 	gap: 2rem;
@@ -177,8 +184,8 @@ section.swatch {
 		url("../img/scripting-guide-hero.jpg");
 	background-size: cover;
 	background-position: center bottom;
-	min-height: 30vh;
-	padding: 2rem;
+	min-height: 20vh;
+	padding: 1rem;
 }
 
 .hero-section p,
@@ -330,6 +337,5 @@ ol li::marker {
 .guide-figure figcaption {
 	margin-block-start: 15px;
 	color: #E8EDF2;
-	font-size: 1rem;
 	text-align: center;
 }
