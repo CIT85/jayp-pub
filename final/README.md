@@ -244,3 +244,11 @@ The specificity score for my "section.setup-card h2" is (0,1,2). This allows tha
 - 840px breakpoint was chosen for reformatting columnar layout and resizing h1 and h2 headers because that was about the point where the h1 text wrapping became cumbersome to read due to reaching too many lines.
 - Removing the default ul margins for the header nav bar eliminated the unwanted vertical space above and below it. Additionally, removing the default padding eliminated the default left padding typically used for left indentation for list items.
 - Nesting the media query associates the query with the selector to keep them together in the .css file, and makes it obvious that they are associated.
+
+## Week 9: Sub Pages
+
+Added the following two sub-pages:
+
+- Ollama Setup (ollama-setup.html): Linked from AI Setup (ai-setup.html) for a detailed description of why and how to set up a local LLM under Ollama, instead of using a commercial source like OpenRouter or a specific Frontier API.
+
+- Scripting Guide (scripting-guide.html): Linked from Workshop (workshop.html) for a more detailed guide/reference to give users tips and guidelines for creating a good online educational video.
